@@ -12,7 +12,20 @@ from src.dataframes.appointment_analytics import (
 )
 from src.dataframes.doctor_analytics import get_doctor_performance
 
+<<<<<<< Updated upstream
 
+=======
+from src.dataframes.doctor_analytics_sql import (
+    register_hms_views,
+    get_doctor_performance_sql,
+    get_department_performance_sql,
+)
+from src.dataframes.appointment_window_analytics import (
+    get_top_doctors_per_department,
+    get_doctor_running_revenue
+)
+from src.dataframes.performance_explain import explain_hms_pipelines
+>>>>>>> Stashed changes
 def main():
     spark = get_spark_session()
 
@@ -52,8 +65,18 @@ def main():
 
         print("\n--- Doctors with the Most Confirmed Appointments and Their Revenue ---")
 
+<<<<<<< Updated upstream
         get_most_valid = get_doctor_performance(appointment_df=appointments_df , doctor_df=doctor_df)
         get_most_valid.show(10)
+=======
+        print("\n========== HMS PERFORMANCE EXPLAIN ==========")
+
+        explain_hms_pipelines(
+            appointment_df=transformed_df,
+            doctor_df=doctor_df,
+        )
+
+>>>>>>> Stashed changes
 
     finally:
         spark.stop()
