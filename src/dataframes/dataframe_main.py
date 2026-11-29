@@ -22,9 +22,10 @@ from src.dataframes.appointment_analytics import (
     get_high_value_appointments,
 )
 
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-=======
+from src.dataframes.pipeline_execution_analysis import (
+    analyze_top_doctors_pipeline,
+)
+
 from src.dataframes.doctor_analytics import (
     get_doctor_performance,
 )
@@ -38,9 +39,7 @@ from src.dataframes.appointment_window_analytics import (
     get_top_doctors_per_department,
     get_doctor_running_revenue
 )
->>>>>>> main
 
-=======
 from src.dataframes.doctor_analytics_sql import (
     register_hms_views,
     get_doctor_performance_sql,
@@ -51,7 +50,7 @@ from src.dataframes.appointment_window_analytics import (
     get_doctor_running_revenue
 )
 from src.dataframes.performance_explain import explain_hms_pipelines
->>>>>>> Stashed changes
+
 def main():
     spark = get_spark_session()
 
@@ -237,11 +236,9 @@ def main():
 
         running_revenue_df.show(50, truncate=False)
 
-<<<<<<< HEAD
-<<<<<<< Updated upstream
         get_most_valid = get_doctor_performance(appointment_df=appointments_df , doctor_df=doctor_df)
         get_most_valid.show(10)
-=======
+
         print("\n========== HMS PERFORMANCE EXPLAIN ==========")
 
         explain_hms_pipelines(
@@ -249,9 +246,12 @@ def main():
             doctor_df=doctor_df,
         )
 
->>>>>>> Stashed changes
-=======
->>>>>>> main
+        analyze_top_doctors_pipeline(
+    appointment_df=transformed_df,
+    doctor_df=doctor_df,
+    top_n=3,
+)
+
 
     finally:
         spark.stop()
