@@ -31,7 +31,10 @@ from src.dataframes.doctor_analytics_sql import (
     get_doctor_performance_sql,
     get_department_performance_sql,
 )
-
+from src.dataframes.appointment_window_analytics import (
+    get_top_doctors_per_department,
+    get_doctor_running_revenue
+)
 
 def main():
     spark = get_spark_session()
@@ -194,6 +197,30 @@ def main():
         print("\n--- SQL Execution Plan ---")
 
         sql_result.explain(mode="formatted")
+
+
+        print("\n--- Top 3 Doctors Per Department ---")
+
+        top_doctors_df = get_top_doctors_per_department(
+            appointment_df=transformed_df,
+            doctor_df=doctor_df,
+            top_n=3,
+        )
+
+        top_doctors_df.show(50, truncate=False)
+
+        # --------------------------------------------------
+        # STEP 14: DOCTOR RUNNING REVENUE
+        # --------------------------------------------------
+
+        print("\n--- Doctor Running Revenue ---")
+
+        running_revenue_df = get_doctor_running_revenue(
+            transformed_df
+        )
+
+        running_revenue_df.show(50, truncate=False)
+
 
     finally:
         spark.stop()
