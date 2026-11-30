@@ -93,8 +93,12 @@ def main():
         # validate_appointments(sc, appointments_rdd)
 
         print("\n------------ dataframe-----------")
-        datafarme_main()
+        datafarme_main(spark)
         
+    except Exception:
+        print("\nHMS batch pipeline failed.")
+        raise
+
     finally:
         # Stop Spark only after all jobs finish
         spark.stop()
