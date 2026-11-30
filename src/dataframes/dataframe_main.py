@@ -1,4 +1,3 @@
-
 from src.spark_session import get_spark_session
 
 from src.schemas.appointment_schema import APPOINTMENT_SCHEMA
@@ -22,10 +21,6 @@ from src.dataframes.appointment_analytics import (
     get_high_value_appointments,
 )
 
-from src.dataframes.pipeline_execution_analysis import (
-    analyze_top_doctors_pipeline,
-)
-
 from src.dataframes.doctor_analytics import (
     get_doctor_performance,
 )
@@ -35,21 +30,19 @@ from src.dataframes.doctor_analytics_sql import (
     get_doctor_performance_sql,
     get_department_performance_sql,
 )
+
 from src.dataframes.appointment_window_analytics import (
     get_top_doctors_per_department,
-    get_doctor_running_revenue
+    get_doctor_running_revenue,
 )
 
-from src.dataframes.doctor_analytics_sql import (
-    register_hms_views,
-    get_doctor_performance_sql,
-    get_department_performance_sql,
+from src.dataframes.performance_explain import (
+    explain_hms_pipelines,
 )
-from src.dataframes.appointment_window_analytics import (
-    get_top_doctors_per_department,
-    get_doctor_running_revenue
+
+from src.dataframes.pipeline_execution_analysis import (
+    analyze_top_doctors_pipeline,
 )
-from src.dataframes.performance_explain import explain_hms_pipelines
 
 def main():
     spark = get_spark_session()

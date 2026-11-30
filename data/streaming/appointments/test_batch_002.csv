@@ -1,0 +1,3 @@
+id,doctor_id,status,created_at
+3004,1,CONFIRMED,2026-11-30 12:00:10
+3005,2,PENDING,2026-11-30 12:00:20
