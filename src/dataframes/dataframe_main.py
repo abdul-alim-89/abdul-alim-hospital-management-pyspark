@@ -77,11 +77,11 @@ def main():
         # STEP 2: INSPECT RAW DATA
         # --------------------------------------------------
 
-        print("\n========== RAW APPOINTMENT DATA ==========")
-        print_data_quality_report(appointments_df)
+        # print("\n========== RAW APPOINTMENT DATA ==========")
+        # print_data_quality_report(appointments_df)
 
-        print("\n========== RAW DOCTOR DATA ==========")
-        print_data_quality_report(doctor_df)
+        # print("\n========== RAW DOCTOR DATA ==========")
+        # print_data_quality_report(doctor_df)
 
         # --------------------------------------------------
         # STEP 3: CLEAN APPOINTMENT DATA
