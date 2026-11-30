@@ -1,16 +1,18 @@
 from pyspark.sql import DataFrame
-from pyspark.sql.functions import col, sum, count, avg, min, max, concat_ws
+from pyspark.sql.functions import col, sum, count, avg, min, max, concat_ws, broadcast
 
 def get_doctor_performance(
     appointment_df: DataFrame,
-    doctor_df: DataFrame
+    doctor_df: DataFrame,
+    broadcast_doctors: bool = True
 ) -> DataFrame:
-    """""the most valid confirmed appointments, and how much expected revenue do they generate"""
     doctors = doctor_df.select(
     "doctor_id",
     concat_ws(" ", "first_name", "last_name").alias("doctor_name"),
     "department_id",
 )
+    if broadcast_doctors:
+        doctors = broadcast(doctors)
     return (
         appointment_df
         .join(
